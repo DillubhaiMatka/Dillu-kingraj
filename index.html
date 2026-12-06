@@ -1,27 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
- <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1003483699042600');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1003483699042600&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dillu Bhai Vip</title>
 <meta name="theme-color" content="#111827">
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init', '1003483699042600');
+fbq('track', 'PageView');
+</script>
+
+<noscript>
+<img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1003483699042600&ev=PageView&noscript=1"/>
+</noscript>
+<!-- End Meta Pixel Code -->
 
 <style>
 *{
@@ -111,7 +116,11 @@ color:#e5e7eb;
 
 <body>
 <div class="container">
-<img class="dp" src="https://raw.githubusercontent.com/DillubhaiMatka/Dillu-kingraj/refs/heads/main/IMG_20261025_063749_141.jpg" alt="Dillu Bhai Vip">
+
+<img class="dp"
+src="https://raw.githubusercontent.com/DillubhaiMatka/Dillu-kingraj/refs/heads/main/IMG_20261025_063749_141.jpg"
+alt="Dillu Bhai Vip">
+
 <h1>Dillu Bhai Vip</h1>
 
 <div class="counter">
@@ -123,7 +132,8 @@ No. 1 Matka King<br>
 Trusted By 60000+ Members
 </div>
 
-<a id="joinBtn" class="join" href="https://telegram.me/+Wq_lqSIpN8wyM2Jl">
+<a id="joinBtn" class="join"
+href="https://telegram.me/+Wq_lqSIpN8wyM2Jl">
 🚀 Join Telegram
 </a>
 
@@ -132,12 +142,13 @@ Redirecting in <span id="time">15</span> seconds...
 </div>
 
 <div class="desc">
-    <h3>Description</h3>
-    <p>✅ Giving Results For Last Many Years</p>
-    <p>✅ Community of 60,000+ Members</p>
-    <p>✅ Ek Baar Results Jaroor Dekhe</p>
-    <p>✅ Free Joining</p>
+<h3>Description</h3>
+<p>✅ Giving Results For Last Many Years</p>
+<p>✅ Community of 60,000+ Members</p>
+<p>✅ Ek Baar Results Jaroor Dekhe</p>
+<p>✅ Free Joining</p>
 </div>
+
 </div>
 
 <script>
@@ -153,20 +164,46 @@ function increase() {
 }
 setTimeout(increase, 500);
 
+// Countdown
 let seconds = 15;
 const timer = document.getElementById("time");
+
 const countdown = setInterval(() => {
   seconds--;
   timer.textContent = seconds;
+
   if (seconds <= 0) {
     clearInterval(countdown);
     location.href = telegram;
   }
 }, 1000);
 
-document.getElementById("joinBtn").addEventListener("click", () => {
+// Single TelegramClick Event
+let telegramClickSent = false;
+
+document.getElementById("joinBtn").addEventListener("click", function(event) {
+
+  event.preventDefault();
+
+  if (telegramClickSent) return;
+
+  telegramClickSent = true;
+
   clearInterval(countdown);
+
+  // Meta Custom Event
+  if (typeof fbq === "function") {
+    fbq("trackCustom", "TelegramClick");
+  }
+
+  // Redirect
+  setTimeout(function() {
+    window.location.href = telegram;
+  }, 500);
+
 });
 </script>
+
 </body>
 </html>
+
